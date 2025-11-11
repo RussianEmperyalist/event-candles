@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVENT - Свечи, которые строят твою жизнь</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <style>
+        .product-image {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            background-color: #f5f5f5;
+        }
+
+        .product-image img.items {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image img.items {
+            transform: scale(1.05);
+        }
+
+        .error-message {
+            color: #ff4444;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-input {
+            border-color: #ff4444 !important;
+        }
+
+        .products-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        .products-table th,
+        .products-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #d4ccc4;
+        }
+
+        .products-table th {
+            background-color: #f5f1ed;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .products-table input[type="checkbox"] {
+            width: auto;
+        }
+
+        .quantity-input {
+            width: 70px;
+            padding: 8px;
+            border: 1px solid #d4ccc4;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .quantity-input:disabled {
+            background-color: #f9f9f9;
+            color: #999;
+        }
+
+        .order-summary {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #8b7355;
+        }
+
+        .order-summary h3 {
+            color: #2c2c2c;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-total {
+            font-weight: bold;
+            font-size: 18px;
+            color: #2c2c2c;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid #d4ccc4;
+        }
+
+        .free-delivery-badge {
+            background: #8b7355;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header>
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">EVENT</div>
+            <nav>
+                <ul>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#products">Товары</a></li>
+                    <li><a href="#order">Заказ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="about">
+    <div class="container">
+        <h1>EVENT<br>Свечи, которые строят твою жизнь</h1>
+        <p class="hero-subtitle">
+            Честные ароматы для неидеальной жизни. Мы создаём инструменты для эмоционального дзена и тактильной ароматерапии. Каждая свеча — это не просто аромат, а ритуал возвращения к себе.
+        </p>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section class="products" id="products">
+    <div class="container">
+        <h2 class="section-title">Наши свечи</h2>
+
+        <div class="carousel-container">
+            <div class="carousel" id="carousel">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image"><img class="items" src="images/items/histeria.jpg" alt="Свеча для истерички"></div>
+                    <h3 class="product-name">Свеча для истерички</h3>
+                    <p class="product-scent">Табак и Ваниль</p>
+                    <p class="product-price">799 ₽ <span class="free-delivery-badge">Доставка включена</span></p>
+                    <p class="product-description">
+                        Для тех моментов, когда эмоции на пределе. Тёплый табак успокаивает нервную систему, а сладкая ваниль обволакивает заботой. Зажгите её, когда мир кажется слишком громким.
+                    </p>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image"><img class="items" src="images/items/relations.jpg" alt="На здоровые отношения"></div>
+                    <h3 class="product-name">На здоровые отношения</h3>
+                    <p class="product-scent">Мята и Мускус</p>
+                    <p class="product-price">799 ₽ <span class="free-delivery-badge">Доставка включена</span></p>
+                    <p class="product-description">
+                        Освежающая мята очищает пространство от старых обид, а глубокий мускус создаёт атмосферу близости и доверия. Для тех, кто готов строить настоящую связь.
+                    </p>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image"><img class="items" src="images/items/debt.jpg" alt="На погашенную рассрочку"></div>
+                    <h3 class="product-name">На погашенную рассрочку</h3>
+                    <p class="product-scent">Апельсин и Корица</p>
+                    <p class="product-price">799 ₽ <span class="free-delivery-badge">Доставка включена</span></p>
+                    <p class="product-description">
+                        Бодрящий апельсин пробуждает решимость, а тёплая корица добавляет уверенности. Зажигайте каждый раз, когда делаете шаг к финансовой свободе.
+                    </p>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image"><img class="items" src="images/items/journey.jpg" alt="На путешествия"></div>
+                    <h3 class="product-name">На путешествия</h3>
+                    <p class="product-scent">Белый мускус и Жасмин</p>
+                    <p class="product-price">799 ₽ <span class="free-delivery-badge">Доставка включена</span></p>
+                    <p class="product-description">
+                        Лёгкий жасмин открывает дороги к новым впечатлениям, а белый мускус наполняет предвкушением приключений. Для мечтателей и путешественников духа.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="carousel-controls">
+            <button class="carousel-btn" onclick="prevSlide()">‹</button>
+            <button class="carousel-btn" onclick="nextSlide()">›</button>
+        </div>
+
+        <div class="carousel-dots" id="dots"></div>
+    </div>
+</section>
+
+<!-- Order Section -->
+<section class="order-section" id="order">
+    <div class="container">
+        <h2 class="section-title">Оформить заказ</h2>
+
+        <form class="order-form" id="orderForm" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+                <label for="name">Имя *</label>
+                <input type="text" id="name" name="name" required
+                       pattern="[А-Яа-яЁё\s]+"
+                       title="Только русские буквы и пробелы"
+                       oninput="formatName(this)">
+                <div class="error-message" id="name-error">Только русские буквы и пробелы</div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Телефон *</label>
+                <input type="tel" id="phone" name="phone" required
+                       placeholder="+7(XXX)XXX-XX-XX"
+                       oninput="formatPhone(this)">
+                <div class="error-message" id="phone-error">Формат: +7(XXX)XXX-XX-XX</div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Выберите товары *</label>
+                <div class="products-selection">
+                    <table class="products-table">
+                        <thead>
+                        <tr>
+                            <th>Выбрать</th>
+                            <th>Товар</th>
+                            <th>Количество</th>
+                            <th>Цена</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td><input type="checkbox" name="product" value="Свеча для истерички" data-price="799" onchange="toggleQuantity(this); updateSummary()"></td>
+                            <td>Свеча для истерички (Табак и Ваниль)</td>
+                            <td><input type="number" name="quantity_Свеча для истерички" min="1" value="1" disabled class="quantity-input" onchange="updateSummary()"></td>
+                            <td>799 ₽</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" name="product" value="На здоровые отношения" data-price="799" onchange="toggleQuantity(this); updateSummary()"></td>
+                            <td>На здоровые отношения (Мята и Мускус)</td>
+                            <td><input type="number" name="quantity_На здоровые отношения" min="1" value="1" disabled class="quantity-input" onchange="updateSummary()"></td>
+                            <td>799 ₽</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" name="product" value="На погашенную рассрочку" data-price="799" onchange="toggleQuantity(this); updateSummary()"></td>
+                            <td>На погашенную рассрочку (Апельсин и Корица)</td>
+                            <td><input type="number" name="quantity_На погашенную рассрочку" min="1" value="1" disabled class="quantity-input" onchange="updateSummary()"></td>
+                            <td>799 ₽</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" name="product" value="На путешествия" data-price="799" onchange="toggleQuantity(this); updateSummary()"></td>
+                            <td>На путешествия (Белый мускус и Жасмин)</td>
+                            <td><input type="number" name="quantity_На путешествия" min="1" value="1" disabled class="quantity-input" onchange="updateSummary()"></td>
+                            <td>799 ₽</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="error-message" id="products-error">Выберите хотя бы один товар</div>
+            </div>
+
+            <div id="orderSummary" class="order-summary" style="display: none;">
+                <h3>Сводка заказа</h3>
+                <div id="summaryItems"></div>
+                <div class="summary-item" style="border: none; color: #8b7355; font-size: 14px;">
+                    <span>Доставка по России</span>
+                    <span>Бесплатно</span>
+                </div>
+                <div class="summary-total" id="summaryTotal"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="comment">Комментарий к заказу</label>
+                <textarea id="comment" name="comment" placeholder="Укажите предпочтительный способ доставки (самовывоз или доставка) и другие пожелания"></textarea>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="privacy" name="privacy" required>
+                <label for="privacy">Согласен на обработку персональных данных *</label>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="newsletter" name="newsletter">
+                <label for="newsletter">Хочу получать рассылку, в т.ч. на иностранные мессенджеры (WhatsApp, Telegram) в соответствии с законодательством</label>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">Заказать</button>
+        </form>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="social-icons">
+                <a href="https://vk.com/dkarakyan" class="social-icon" title="VK">
+                    <img src="images/icons/vk.gif" height="50" width="50"/></a>
+                <a href="https://wa.me/79933285513" class="social-icon" title="WhatsApp">
+                    <img src="images/icons/whatsapp.gif" height="48" width="48"/></a>
+                <a href="https://t.me/eventDK" class="social-icon" title="Telegram">
+                    <img src="images/icons/tg.gif" height="50" width="50"/></a>
+            </div>
+            <p class="legal-note">
+                Заполняя форму, вы соглашаетесь на обработку персональных данных.<br>
+                © 2025 EVENT. Все права защищены.
+            </p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/index.js"></script>
+<script>
+    // Существующие функции (оставляем без изменений)
+    function formatName(input) {
+        const nameError = document.getElementById('name-error');
+        const regex = /^[А-Яа-яЁё\s]*$/;
+
+        if (!regex.test(input.value)) {
+            input.classList.add('error-input');
+            nameError.style.display = 'block';
+            input.value = input.value.slice(0, -1);
+        } else {
+            input.classList.remove('error-input');
+            nameError.style.display = 'none';
+
+            if (input.value.length > 0) {
+                const cursorPosition = input.selectionStart;
+                let words = input.value.split(' ');
+                let formattedWords = words.map(word => {
+                    if (word.length === 0) return '';
+                    return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+                });
+                input.value = formattedWords.join(' ');
+                input.setSelectionRange(cursorPosition, cursorPosition);
+            }
+        }
+    }
+
+    function formatPhone(input) {
+        let value = input.value.replace(/\D/g, '');
+
+        if (value.startsWith('7') || value.startsWith('8') || value.startsWith('9')) {
+            if (value.startsWith('8')) {
+                value = '7' + value.substring(1);
+            }
+            if (value.startsWith('9') && value.length <= 10) {
+                value = '7' + value;
+            }
+
+            let formattedValue = '+7(';
+            if (value.length > 1) {
+                formattedValue += value.substring(1, 4);
+            }
+            if (value.length >= 4) {
+                formattedValue += ')';
+            }
+            if (value.length > 4) {
+                formattedValue += value.substring(4, 7);
+            }
+            if (value.length >= 7) {
+                formattedValue += '-';
+            }
+            if (value.length > 7) {
+                formattedValue += value.substring(7, 9);
+            }
+            if (value.length >= 9) {
+                formattedValue += '-';
+            }
+            if (value.length > 9) {
+                formattedValue += value.substring(9, 11);
+            }
+
+            input.value = formattedValue;
+
+            const phoneError = document.getElementById('phone-error');
+            if (value.length === 11) {
+                input.classList.remove('error-input');
+                phoneError.style.display = 'none';
+            } else {
+                input.classList.add('error-input');
+                phoneError.style.display = 'block';
+            }
+        } else {
+            const phoneError = document.getElementById('phone-error');
+            if (value.length >= 10) {
+                input.classList.remove('error-input');
+                phoneError.style.display = 'none';
+            } else {
+                input.classList.add('error-input');
+                phoneError.style.display = 'block';
+            }
+        }
+    }
+
+    function toggleQuantity(checkbox) {
+        const productName = checkbox.value;
+        const quantityInput = document.querySelector(`input[name="quantity_${productName}"]`);
+        quantityInput.disabled = !checkbox.checked;
+
+        if (!checkbox.checked) {
+            quantityInput.value = 1;
+        }
+
+        updateSummary();
+    }
+
+    function updateSummary() {
+        const checkboxes = document.querySelectorAll('input[name="product"]:checked');
+        const summaryElement = document.getElementById('orderSummary');
+        const summaryItemsElement = document.getElementById('summaryItems');
+        const summaryTotalElement = document.getElementById('summaryTotal');
+
+        if (checkboxes.length === 0) {
+            summaryElement.style.display = 'none';
+            return;
+        }
+
+        let total = 0;
+        let itemsHTML = '';
+
+        checkboxes.forEach(checkbox => {
+            const productName = checkbox.value;
+            const quantityInput = document.querySelector(`input[name="quantity_${productName}"]`);
+            const quantity = parseInt(quantityInput.value) || 1;
+            const price = parseInt(checkbox.getAttribute('data-price'));
+            const itemTotal = price * quantity;
+
+            total += itemTotal;
+
+            itemsHTML += `
+                <div class="summary-item">
+                    <span>${productName} × ${quantity}</span>
+                    <span>${itemTotal.toLocaleString('ru-RU')} ₽</span>
+                </div>
+            `;
+        });
+
+        summaryItemsElement.innerHTML = itemsHTML;
+        summaryTotalElement.textContent = `Итого: ${total.toLocaleString('ru-RU')} ₽`;
+        summaryElement.style.display = 'block';
+    }
+
+    // НОВАЯ ФУНКЦИЯ handleSubmit с Telegram отправкой
+    async function handleSubmit(event) {
+        event.preventDefault();
+
+        // Блокировка кнопки
+        const submitBtn = document.getElementById('submitBtn');
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Отправка...';
+        submitBtn.disabled = true;
+        document.getElementById('orderForm').classList.add('loading');
+
+        try {
+            // Валидация формы
+            if (!validateForm()) {
+                throw new Error('Пожалуйста, исправьте ошибки в форме');
+            }
+
+            // Сбор данных заказа
+            const orderData = collectOrderData();
+
+            // Отправка в Telegram
+            await sendToTelegram(orderData);
+
+            // Успешное завершение
+            showSuccessMessage(orderData);
+            resetForm();
+
+        } catch (error) {
+            console.error('Ошибка:', error);
+            alert(`❌ ${error.message}`);
+        } finally {
+            // Разблокировка кнопки
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+            document.getElementById('orderForm').classList.remove('loading');
+        }
+    }
+
+    function validateForm() {
+        let isValid = true;
+
+        // Сброс ошибок
+        document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.error-input').forEach(el => el.classList.remove('error-input'));
+
+        // Валидация имени
+        const nameInput = document.getElementById('name');
+        if (!/^[А-Яа-яЁё\s]+$/.test(nameInput.value.trim())) {
+            nameInput.classList.add('error-input');
+            document.getElementById('name-error').style.display = 'block';
+            isValid = false;
+        }
+
+        // Валидация телефона
+        const phoneInput = document.getElementById('phone');
+        const phoneDigits = phoneInput.value.replace(/\D/g, '');
+        if (phoneDigits.length < 11) {
+            phoneInput.classList.add('error-input');
+            document.getElementById('phone-error').style.display = 'block';
+            isValid = false;
+        }
+
+        // Валидация email
+        const emailInput = document.getElementById('email');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(emailInput.value.trim())) {
+            emailInput.classList.add('error-input');
+            isValid = false;
+        }
+
+        // Валидация товаров
+        const productsCheckboxes = document.querySelectorAll('input[name="product"]:checked');
+        if (productsCheckboxes.length === 0) {
+            document.getElementById('products-error').style.display = 'block';
+            isValid = false;
+        }
+
+        // Валидация согласия
+        const privacyCheckbox = document.getElementById('privacy');
+        if (!privacyCheckbox.checked) {
+            privacyCheckbox.parentElement.style.color = '#ff4444';
+            isValid = false;
+        } else {
+            privacyCheckbox.parentElement.style.color = '';
+        }
+
+        return isValid;
+    }
+
+    function collectOrderData() {
+        const formData = new FormData(document.getElementById('orderForm'));
+        const selectedProducts = [];
+        let totalAmount = 0;
+
+        // Сбор данных о товарах
+        document.querySelectorAll('input[name="product"]:checked').forEach(checkbox => {
+            const productName = checkbox.value;
+            const quantityInput = document.querySelector(`input[name="quantity_${productName}"]`);
+            const quantity = parseInt(quantityInput.value) || 1;
+            const price = parseInt(checkbox.getAttribute('data-price'));
+            const itemTotal = price * quantity;
+
+            selectedProducts.push({
+                name: productName,
+                quantity: quantity,
+                price: price,
+                total: itemTotal
+            });
+
+            totalAmount += itemTotal;
+        });
+
+        return {
+            name: formData.get('name').trim(),
+            phone: formData.get('phone').trim(),
+            email: formData.get('email').trim(),
+            comment: formData.get('comment')?.trim() || 'Не указан',
+            products: selectedProducts,
+            total: totalAmount,
+            privacy: formData.get('privacy') === 'on',
+            newsletter: formData.get('newsletter') === 'on',
+            timestamp: new Date().toLocaleString('ru-RU')
+        };
+    }
+
+    async function sendToTelegram(orderData) {
+        const BOT_TOKEN = '8507607389:AAG2zKnnsp-JIKQeED3Sc_OtmG1rh-s7xeo';
+        const CHAT_ID = '8411654433';
+        const TELEGRAM_API = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+
+        const message = `
+🛒 НОВЫЙ ЗАКАЗ EVENT
+
+👤 Имя: ${orderData.name}
+📞 Телефон: ${orderData.phone}
+📧 Email: ${orderData.email}
+
+🕯️ Товары:
+${orderData.products.map(p => `- ${p.name} × ${p.quantity} = ${p.total} ₽`).join('\n')}
+
+💰 Итого: ${orderData.total.toLocaleString('ru-RU')} ₽
+📦 Доставка: Бесплатно
+
+💬 Комментарий: ${orderData.comment}
+
+📅 Дата: ${orderData.timestamp}
+        `.trim();
+
+        try {
+            const response = await fetch(TELEGRAM_API, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: message,
+                    parse_mode: 'HTML'
+                })
+            });
+
+            const data = await response.json();
+
+            if (!data.ok) {
+                throw new Error('Ошибка отправки в Telegram');
+            }
+
+            return data;
+
+        } catch (error) {
+            console.error('Ошибка отправки в Telegram:', error);
+            throw new Error('Не удалось отправить заказ. Попробуйте позже или свяжитесь с нами напрямую.');
+        }
+    }
+
+    function showSuccessMessage(orderData) {
+        let successMessage = `✅ Заказ успешно оформлен!\n\n`;
+        successMessage += `Имя: ${orderData.name}\n`;
+        successMessage += `Телефон: ${orderData.phone}\n`;
+        successMessage += `Email: ${orderData.email}\n\n`;
+        successMessage += `Товары:\n`;
+
+        orderData.products.forEach(product => {
+            successMessage += `- ${product.name} × ${product.quantity} = ${product.total} ₽\n`;
+        });
+
+        successMessage += `\nДоставка: Бесплатно\n`;
+        successMessage += `Итого: ${orderData.total.toLocaleString('ru-RU')} ₽\n\n`;
+        successMessage += `Мы свяжемся с вами в течение 24 часов для уточнения деталей.`;
+
+        alert(successMessage);
+    }
+
+    function resetForm() {
+        // Сброс формы
+        document.getElementById('orderForm').reset();
+        document.getElementById('orderSummary').style.display = 'none';
+
+        // Сброс чекбоксов товаров
+        document.querySelectorAll('input[name="product"]').forEach(checkbox => {
+            checkbox.checked = false;
+            const productName = checkbox.value;
+            const quantityInput = document.querySelector(`input[name="quantity_${productName}"]`);
+            quantityInput.disabled = true;
+            quantityInput.value = 1;
+        });
+
+        // Сброс ошибок
+        document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.error-input').forEach(el => el.classList.remove('error-input'));
+    }
+</script>
+</body>
+</html>
